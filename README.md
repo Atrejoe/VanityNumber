@@ -125,15 +125,11 @@ dotnet run
 3. Open your browser and navigate to:
    - Swagger UI: `https://localhost:5001/swagger` or `http://localhost:5000/swagger`
 
-### Tests and smoke tests
+### Tests
 
 ```powershell
 dotnet test VanityNumber.sln
 ```
-
-`VanityNumber.SmokeTests` boots the API in-process and checks that every project, the
-`Microsoft.AspNetCore.*` packages, the Dockerfile base images and the CI SDK all target the
-same .NET version, so a partial framework upgrade fails the build.
 
 CI also builds the API Docker image, starts it and checks that the API responds.
 
