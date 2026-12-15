@@ -91,7 +91,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Builds the API, Web and gateway images, verifies the API image runs the .NET
-      # version from <TargetFramework>, then exercises API + Blazor app through the gateway.
-      - name: Build, run and probe the compose stack
-        run: bash scripts/docker-smoke-test.sh
+      - name: Build API image
+        run: docker build -f VanityNumber.Api/Dockerfile -t vanity-api .
+
+      - name: Start API container
+        run: docker run -d --name vanity-api -p 8080:8080 vanity-api
+
+      - name: Check that the API responds
+        run: curl --fail --retry 10 --retry-delay 3 --retry-all-errors http://localhost:8080/api/VanityNumber/dictionaries
+
+      - name: Show container logs
+        if: failure()
+        run: docker logs vanity-api

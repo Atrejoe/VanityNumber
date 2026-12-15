@@ -135,9 +135,7 @@ dotnet test VanityNumber.sln
 `Microsoft.AspNetCore.*` packages, the Dockerfile base images and the CI SDK all target the
 same .NET version, so a partial framework upgrade fails the build.
 
-The Docker images are smoke-tested in CI by `scripts/docker-smoke-test.sh` (needs Docker; run it
-from Git Bash or WSL), which builds the compose stack, verifies the API image's .NET runtime, and
-probes the API and the Blazor app through the gateway.
+CI also builds the API Docker image, starts it and checks that the API responds.
 
 ## API Endpoints
 
