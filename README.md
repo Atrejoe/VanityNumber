@@ -1,6 +1,6 @@
 # Vanity Number API
 
-A .NET 10 Web API that converts phone numbers into vanity numbers using multiple dictionaries (Dutch, English, and Urban Dictionary).
+A .NET 11 Web API that converts phone numbers into vanity numbers using multiple dictionaries (Dutch, English, and Urban Dictionary).
 
 ## Features
 
@@ -106,7 +106,7 @@ This ensures maximum matching flexibility while preserving the cultural authenti
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 
 ### Running the Application
 
@@ -124,6 +124,20 @@ dotnet run
 
 3. Open your browser and navigate to:
    - Swagger UI: `https://localhost:5001/swagger` or `http://localhost:5000/swagger`
+
+### Tests and smoke tests
+
+```powershell
+dotnet test VanityNumber.sln
+```
+
+`VanityNumber.SmokeTests` boots the API in-process and checks that every project, the
+`Microsoft.AspNetCore.*` packages, the Dockerfile base images and the CI SDK all target the
+same .NET version, so a partial framework upgrade fails the build.
+
+The Docker images are smoke-tested in CI by `scripts/docker-smoke-test.sh` (needs Docker; run it
+from Git Bash or WSL), which builds the compose stack, verifies the API image's .NET runtime, and
+probes the API and the Blazor app through the gateway.
 
 ## API Endpoints
 

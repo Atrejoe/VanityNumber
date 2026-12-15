@@ -131,7 +131,7 @@ Edit `VanityNumber.Web/wwwroot/appsettings.json`:
 ## 🏗️ Architecture
 
 ### Technology Stack
-- **Framework**: Blazor WebAssembly (.NET 10)
+- **Framework**: Blazor WebAssembly (.NET 11)
 - **UI**: Custom CSS (no heavy frameworks)
 - **API Communication**: HttpClient with typed models
 - **Patterns**: Component-based architecture
@@ -239,7 +239,7 @@ The output in `publish/wwwroot/` can be deployed to:
 ## 📚 Additional Resources
 
 - [Blazor WebAssembly Documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/)
-- [.NET 10 Release Notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10)
+- [.NET 11 Release Notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview)
 - [CSS Variables Guide](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
 
 ## 🎯 Next Steps

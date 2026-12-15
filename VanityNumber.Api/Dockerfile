@@ -1,5 +1,5 @@
-# Use the official .NET 10 RC SDK image for building
-FROM mcr.microsoft.com/dotnet/sdk:11.0-preview AS build
+# Use the official .NET 11 SDK image for building (must match <TargetFramework> in the csproj files)
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Copy solution file
@@ -25,7 +25,7 @@ FROM build AS publish
 RUN dotnet publish VanityNumber.Api.csproj -c Release -o /app/publish /p:UseAppHost=false
 
 # Build runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:11.0-preview AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 
 # Copy published files

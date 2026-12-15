@@ -26,7 +26,7 @@ A modern, mobile-friendly Blazor WebAssembly application for generating vanity n
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - VanityNumber backend running (default: https://localhost:7001)
 
 ### Running the Application
@@ -119,7 +119,7 @@ The app communicates with the VanityNumber backend through:
 dotnet publish -c Release
 ```
 
-The output will be in `bin/Release/net10.0/publish/wwwroot/`
+The output will be in `bin/Release/net11.0/publish/wwwroot/`
 
 ### Customization
 

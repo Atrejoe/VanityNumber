@@ -1,5 +1,5 @@
-# Use the official .NET 10 RC SDK image for building
-FROM mcr.microsoft.com/dotnet/sdk:11.0-preview AS build
+# Use the official .NET 11 SDK image for building (must match <TargetFramework> in the csproj files)
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Install required dependencies for wasm-tools workload
