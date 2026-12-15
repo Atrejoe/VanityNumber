@@ -141,7 +141,7 @@ public class PhoneToLetterMapperTests
     [Trait("Component", "PhoneToLetterMapper")]
     public void GenerateLetterCombinations_ForBatman_WithLeetSpeak_ShouldIncludeLeetSpeakMapping()
     {
-        // Arrange: BATMAN = B(8-leet) A(2) T(8) M(6) A(2) N(6)
+        // Arrange: BATMAN spelled as B from 8 (leet), A from 2, T from 8, M from 6, A from 2, N from 6
         var digits = "828626";
 
         // Act
@@ -160,7 +160,7 @@ public class PhoneToLetterMapperTests
     [Trait("Component", "PhoneToLetterMapper")]
     public void GenerateLetterCombinationsWithTracking_ForBatman_WithLeetSpeak_ShouldTrackLeetSpeak()
     {
-        // Arrange: 828646 = B(8-leet) A(2) T(8) M(6) A(4-leet) N(6)
+        // Arrange: 828646 spells BATMAN as B from 8 (leet), A from 2, T from 8, M from 6, A from 4 (leet), N from 6
         var digits = "828646";
 
         // Act
