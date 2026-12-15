@@ -26,7 +26,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Restore .NET workloads (wasm-tools for Blazor WebAssembly)
         run: dotnet workload restore VanityNumber.sln
@@ -82,3 +82,24 @@ jobs:
             TestResults/**/*.trx
             coverage-report/**
           if-no-files-found: ignore
+
+  docker-smoke:
+    name: Docker smoke test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build API image
+        run: docker build -f VanityNumber.Api/Dockerfile -t vanity-api .
+
+      - name: Start API container
+        run: docker run -d --name vanity-api -p 8080:8080 vanity-api
+
+      - name: Check that the API responds
+        run: curl --fail --retry 10 --retry-delay 3 --retry-all-errors http://localhost:8080/api/VanityNumber/dictionaries
+
+      - name: Show container logs
+        if: failure()
+        run: docker logs vanity-api

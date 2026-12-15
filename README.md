@@ -1,6 +1,6 @@
 # Vanity Number API
 
-A .NET 10 Web API that converts phone numbers into vanity numbers using multiple dictionaries (Dutch, English, and Urban Dictionary).
+A .NET 11 Web API that converts phone numbers into vanity numbers using multiple dictionaries (Dutch, English, and Urban Dictionary).
 
 ## Features
 
@@ -106,7 +106,7 @@ This ensures maximum matching flexibility while preserving the cultural authenti
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 
 ### Running the Application
 
@@ -124,6 +124,14 @@ dotnet run
 
 3. Open your browser and navigate to:
    - Swagger UI: `https://localhost:5001/swagger` or `http://localhost:5000/swagger`
+
+### Tests
+
+```powershell
+dotnet test VanityNumber.sln
+```
+
+CI also builds the API Docker image, starts it and checks that the API responds.
 
 ## API Endpoints
 
